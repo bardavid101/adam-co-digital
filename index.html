@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam &amp; Co. Digital — Bespoke Websites for UK Businesses</title>
+<meta name="description" content="Adam & Co. Digital designs bespoke, high-end websites for local UK businesses. One refined service. Everything included. From £499 — no monthly fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0e0e0f; --charcoal:#16171a; --panel:#1c1d21;
+    --gold:#c9a35e; --gold-soft:#e3c98f; --cream:#f4efe6;
+    --grey:#9a9a9e; --line:#2a2b30;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .serif{font-family:'Cormorant Garamond',serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .gold{color:var(--gold)}
+  .eyebrow{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:400}
+
+  /* Hebrew / Greek typography */
+  body.lang-he{font-family:'Heebo',sans-serif}
+  body.lang-he .serif,body.lang-he h1,body.lang-he h2,body.lang-he h3,body.lang-he .price,body.lang-he blockquote{font-family:'Frank Ruhl Libre',serif}
+  body.lang-he .eyebrow{letter-spacing:.12em}
+  body.lang-he nav a,body.lang-he .scroll-meta .wrap span{letter-spacing:.04em}
+  [dir="rtl"] .hr-line{margin-left:auto}
+
+  /* Reveal-on-scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* Header */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,14,15,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:18px}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.18em;color:var(--cream);text-transform:uppercase;white-space:nowrap}
+  .brand b{color:var(--gold);font-weight:600}
+  .nav-right{display:flex;align-items:center;gap:30px}
+  nav{display:flex;gap:30px;align-items:center}
+  nav a{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:400;transition:.3s}
+  nav a:hover{color:var(--gold)}
+  .nav-cta{border:1px solid var(--gold);color:var(--gold)!important;padding:11px 22px;border-radius:2px}
+  .nav-cta:hover{background:var(--gold);color:var(--black)!important}
+  .lang{display:flex;gap:10px;align-items:center;font-size:.78rem;letter-spacing:.1em}
+  .lang button{background:none;border:none;color:var(--grey);cursor:pointer;font-family:inherit;font-size:.78rem;letter-spacing:.1em;padding:2px 1px;transition:.3s;border-bottom:1px solid transparent}
+  .lang button:hover{color:var(--cream)}
+  .lang button.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .lang .sep{color:var(--line)}
+  .lang{flex-shrink:0}
+  @media(max-width:920px){nav{display:none}}
+  @media(max-width:560px){
+    header .wrap{gap:10px;height:66px}
+    .brand{font-size:1.05rem;letter-spacing:.06em}
+  }
+  @media(max-width:400px){
+    .wrap{padding:0 18px}
+    .brand{font-size:.9rem;letter-spacing:.02em}
+    .lang{gap:6px}
+    .lang button{font-size:.74rem}
+  }
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--black)}
+  .hero .glow{position:absolute;inset:-20%;z-index:0;background:radial-gradient(ellipse 50% 40% at 72% 22%,rgba(201,163,94,.16),transparent 60%);animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-4%,3%) scale(1.12)}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="1" cy="1" r="0.5" fill="%23ffffff" opacity="0.03"/></svg>')}
+  .hero .wrap{position:relative;z-index:2;padding-top:80px}
+  .hero .eyebrow{margin-bottom:28px;display:inline-block}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6rem);font-weight:500;line-height:1.02;letter-spacing:-.01em;max-width:15ch}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero p{margin:32px 0 44px;font-size:1.15rem;color:var(--grey);max-width:56ch;font-weight:300}
+  .hr-line{width:60px;height:1px;background:var(--gold);margin:32px 0}
+  .actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .btn{padding:16px 34px;border-radius:2px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;transition:.3s;cursor:pointer;display:inline-block}
+  .btn-gold{background:var(--gold);color:var(--black)}
+  .btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+  .btn-out{border:1px solid var(--line);color:var(--cream)}
+  .btn-out:hover{border-color:var(--gold);color:var(--gold)}
+  .scroll-meta{position:absolute;bottom:40px;left:0;right:0;z-index:2}
+  .scroll-meta .wrap{display:flex;justify-content:space-between;color:var(--grey);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;gap:16px;flex-wrap:wrap}
+
+  /* Marquee — value props */
+  .marquee{background:var(--charcoal);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
+  .marquee-track{display:flex;width:max-content;animation:scrollx 42s linear infinite}
+  [dir="rtl"] .marquee-track{animation-direction:reverse}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--gold);opacity:.7;padding:0 6px;white-space:nowrap}
+  body.lang-he .marquee span{font-family:'Frank Ruhl Libre',serif;font-style:normal}
+  @keyframes scrollx{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+  /* Sections */
+  section{padding:120px 0}
+  .sec-head{text-align:center;margin-bottom:72px}
+  .sec-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:500;margin-top:16px;line-height:1.1}
+  .sec-head p{color:var(--grey);max-width:56ch;margin:18px auto 0}
+
+  /* Stats */
+  .stats{padding:0;background:var(--black)}
+  .stats .wrap{padding-top:0;padding-bottom:0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{background:var(--black);padding:52px 24px;text-align:center}
+  .stat .n{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5vw,3.4rem);color:var(--gold);font-weight:600;line-height:1}
+  .stat .l{margin-top:14px;color:var(--grey);font-size:.86rem;letter-spacing:.03em;max-width:22ch;margin-inline:auto}
+  @media(max-width:880px){.stats-grid{grid-template-columns:1fr 1fr}}
+
+  /* Offer */
+  .offer{background:var(--charcoal);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .offer-grid .eyebrow{margin-bottom:18px;display:block}
+  .offer-grid h2{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:500;line-height:1.1;margin-bottom:22px}
+  .offer-grid p{color:var(--grey);margin-bottom:18px}
+  .price-card{background:linear-gradient(160deg,var(--panel),#101113);border:1px solid var(--line);border-radius:6px;padding:46px;position:relative}
+  .price-card .tag{position:absolute;top:24px;right:24px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:5px 12px;border-radius:2px}
+  [dir="rtl"] .price-card .tag{right:auto;left:24px}
+  .price-card .label{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+  .price{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:600;color:var(--cream);line-height:1;margin:8px 0 4px}
+  .price span{color:var(--gold);font-size:2rem;vertical-align:top}
+  .price-fx{color:var(--gold-soft);font-size:1.02rem;letter-spacing:.02em;margin-bottom:6px}
+  .price-fx:empty{display:none}
+  .price-card .sub{color:var(--gold-soft);font-size:.95rem;margin-bottom:28px}
+  .incl{list-style:none;border-top:1px solid var(--line);padding-top:24px}
+  .incl li{display:flex;gap:14px;padding:9px 0;color:var(--cream);font-size:.98rem}
+  .incl li::before{content:"✦";color:var(--gold);font-size:.8rem}
+  @media(max-width:880px){.offer-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* Services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .svc .item{background:var(--charcoal);padding:46px 36px;transition:.4s}
+  .svc .item:hover{background:var(--panel)}
+  .svc .num{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);letter-spacing:.2em}
+  .svc h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;margin:18px 0 12px}
+  .svc p{color:var(--grey);font-size:.95rem}
+  @media(max-width:880px){.svc{grid-template-columns:1fr}}
+
+  /* About */
+  .about{background:var(--charcoal);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+  .about .monogram{font-family:'Cormorant Garamond',serif;font-size:clamp(7rem,18vw,13rem);font-weight:600;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:.8;letter-spacing:.02em}
+  .about .monogram small{display:block;font-size:.9rem;-webkit-text-stroke:0;color:var(--gold);letter-spacing:.4em;text-transform:uppercase;margin-top:24px;font-family:'Jost',sans-serif}
+  body.lang-he .about .monogram small{font-family:'Heebo',sans-serif}
+  .about h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3rem);font-weight:500;line-height:1.12;margin:14px 0 24px}
+  .about p{color:var(--grey);font-size:1.08rem;max-width:58ch}
+  .about .sig{margin-top:26px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--gold-soft)}
+  @media(max-width:880px){.about-grid{grid-template-columns:1fr;gap:30px;text-align:center}.about .monogram small{margin-inline:auto}.about p{margin-inline:auto}}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .step{text-align:center}
+  .step .ring{width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);transition:.4s}
+  .step:hover .ring{background:var(--gold);color:var(--black)}
+  .step h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;margin-bottom:8px}
+  .step p{color:var(--grey);font-size:.9rem}
+  @media(max-width:880px){.steps{grid-template-columns:1fr 1fr;gap:48px 30px}}
+
+  /* Guarantee */
+  .guarantee{background:var(--black);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+  .guarantee .wrap{max-width:780px}
+  .guarantee .badge{display:inline-block;margin-bottom:24px;border:1px solid var(--gold);color:var(--gold);padding:6px 16px;border-radius:2px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-family:'Jost',sans-serif}
+  .guarantee p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,3.6vw,2.2rem);color:var(--cream);line-height:1.4}
+  body.lang-he .guarantee p{font-style:normal}
+
+  /* FAQ */
+  .faq-list{max-width:840px;margin:0 auto;border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item summary{cursor:pointer;list-style:none;padding:28px 6px;font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:24px;transition:.3s}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:var(--gold);font-size:1.6rem;font-family:'Jost',sans-serif;transition:transform .3s;line-height:1}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item summary:hover{color:var(--gold)}
+  .faq-a{padding:0 6px 30px;color:var(--grey);max-width:74ch;font-size:1rem}
+
+  /* Quote */
+  .quote{background:var(--black);text-align:center}
+  .quote .mark{font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--gold);line-height:0;height:30px;display:block}
+  .quote blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:400;font-style:italic;max-width:24ch;margin:36px auto 28px;line-height:1.25}
+  body.lang-he .quote blockquote{font-style:normal}
+  .quote .cite{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+
+  /* Contact */
+  .contact{background:var(--charcoal);border-top:1px solid var(--line)}
+  .contact .wrap{text-align:center}
+  .contact h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,6vw,4rem);font-weight:500;line-height:1.1;margin:18px 0 22px}
+  .contact p{color:var(--grey);max-width:48ch;margin:0 auto 36px}
+  .contact .lines{display:flex;flex-direction:column;gap:14px;align-items:center;margin-bottom:36px}
+  .contact .line{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,4vw,2rem);color:var(--gold);letter-spacing:.02em;border-bottom:1px solid transparent;transition:.3s}
+  .contact .line:hover{border-bottom-color:var(--gold)}
+  .contact .or{margin:0 0 30px;color:var(--grey);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+
+  footer{border-top:1px solid var(--line);padding:50px 0;text-align:center;background:var(--black)}
+  footer .brand{font-size:1.2rem;margin-bottom:14px;display:inline-block}
+  footer p{color:var(--grey);font-size:.8rem;letter-spacing:.06em}
+  footer .fnav{margin:18px 0;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+  footer .fnav a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+  footer .fnav a:hover{color:var(--gold)}
+</style>
+</head>
+<body class="lang-en">
+
+<header><div class="wrap">
+  <a href="#" class="brand">Adam <b>&amp; Co.</b> Digital</a>
+  <div class="nav-right">
+    <nav>
+      <a href="#offer" data-i18n="nav.offer">The Offer</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#about" data-i18n="nav.about">Story</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" class="nav-cta" data-i18n="nav.enquire">Enquire</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><span class="sep">·</span>
+      <button data-lang="he">עב</button><span class="sep">·</span>
+      <button data-lang="el">ΕΛ</button>
+    </div>
+  </div>
+</div></header>
+
+<section class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="hero.eyebrow">Bespoke Websites · United Kingdom</span>
+    <h1 class="serif" data-i18n="hero.h1">Your business, <em>beautifully</em> online.</h1>
+    <div class="hr-line"></div>
+    <p data-i18n="hero.p">We design and build refined websites for local UK businesses — then handle the domain, hosting and your Google listing for five years. One service, one honest price, nothing monthly.</p>
+    <div class="actions">
+      <a href="#contact" class="btn btn-gold" data-i18n="btn.begin">Begin a Project</a>
+      <a href="#offer" class="btn btn-out" data-i18n="btn.viewOffer">View the Offer</a>
+    </div>
+  </div>
+  <div class="scroll-meta"><div class="wrap">
+    <span data-i18n="scroll.est">Est. 2024 · United Kingdom</span>
+    <span data-i18n="scroll.explore">Scroll to explore ↓</span>
+  </div></div>
+</section>
+
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<section class="stats"><div class="wrap">
+  <div class="stats-grid reveal">
+    <div class="stat"><div class="n"><span data-count="7">0</span></div><div class="l" data-i18n="stat1.l">Days from first chat to live</div></div>
+    <div class="stat"><div class="n"><span data-count="5">0</span></div><div class="l" data-i18n="stat2.l">Years hosting &amp; domain, included</div></div>
+    <div class="stat"><div class="n"><span data-prefix="£" data-count="0">£0</span></div><div class="l" data-i18n="stat3.l">In monthly fees — ever</div></div>
+    <div class="stat"><div class="n"><span data-count="100" data-suffix="%">0</span></div><div class="l" data-i18n="stat4.l">Tailored to you, never templated</div></div>
+  </div>
+</div></section>
+
+<section id="offer" class="offer"><div class="wrap reveal">
+  <div class="offer-grid">
+    <div>
+      <span class="eyebrow" data-i18n="offer.eyebrow">One Service, Done Properly</span>
+      <h2 class="serif" data-i18n="offer.h2">No packages. No upsells.<br>Just an exceptional website.</h2>
+      <p data-i18n="offer.p1">Most agencies bury you in tiers and add-ons. We don't. You receive a complete, bespoke website — designed, built, hosted and connected to your Google listing — for a single, honest price.</p>
+      <p data-i18n="offer.p2">And it stays live for <span class="gold">five full years</span>, hosting and domain included. Nothing more to pay.</p>
+    </div>
+    <div class="price-card">
+      <span class="tag" data-i18n="price.tag">All Inclusive</span>
+      <span class="label" data-i18n="price.label">Complete Website</span>
+      <div class="price"><span>£</span>499</div>
+      <div class="price-fx" data-i18n="price.fx"></div>
+      <div class="sub" data-i18n="price.sub">One payment · 5 years live</div>
+      <ul class="incl">
+        <li data-i18n="incl.1">Bespoke design, tailored to your brand</li>
+        <li data-i18n="incl.2">Domain name secured in your name</li>
+        <li data-i18n="incl.3">Hosting &amp; security — 5 years included</li>
+        <li data-i18n="incl.4">Listed on your Google Business Profile</li>
+        <li data-i18n="incl.5">Mobile-perfect &amp; lightning fast</li>
+        <li data-i18n="incl.6">Live within one week</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow" data-i18n="services.eyebrow">What We Create</span>
+    <h2 class="serif" data-i18n="services.h2">Crafted for every kind of local business</h2>
+    <p data-i18n="services.sub">Whatever your trade, your website should look like the best in your field. Here's how we help.</p>
+  </div>
+  <div class="svc reveal">
+    <div class="item"><div class="num">01</div><h3 class="serif" data-i18n="svc1.h">Brochure Websites</h3><p data-i18n="svc1.p">An elegant home for your business — who you are, what you offer, and why customers should choose you.</p></div>
+    <div class="item"><div class="num">02</div><h3 class="serif" data-i18n="svc2.h">Google Presence</h3><p data-i18n="svc2.p">We connect your new site to your Google Business Profile so you appear, professionally, the moment you're searched.</p></div>
+    <div class="item"><div class="num">03</div><h3 class="serif" data-i18n="svc3.h">Enquiry Capture</h3><p data-i18n="svc3.p">Clean contact forms and click-to-call that turn visitors into phone calls and bookings — not bounces.</p></div>
+  </div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap reveal">
+  <div class="about-grid">
+    <div class="monogram serif">A&amp;Co<small data-i18n="about.eyebrow">Who We Are</small></div>
+    <div>
+      <h2 class="serif" data-i18n="about.h2">A studio, not a call centre.</h2>
+      <p data-i18n="about.p">Adam &amp; Co. Digital is a small British web studio that builds polished websites for local businesses — without the agency overheads, the upsells or the jargon. One person looks after your project from the first conversation to the day it goes live, and answers the phone afterwards. We named the studio after my son, Adam: a reminder to treat every business we work with the way we'd want our own treated. Every site is built from scratch around your brand — never a template.</p>
+      <div class="sig">— Adam &amp; Co. Digital</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow" data-i18n="process.eyebrow">The Experience</span>
+    <h2 class="serif" data-i18n="process.h2">Effortless from start to live</h2>
+  </div>
+  <div class="steps reveal">
+    <div class="step"><div class="ring">I</div><h3 class="serif" data-i18n="step1.h">Conversation</h3><p data-i18n="step1.p">A short chat about your business and what you need.</p></div>
+    <div class="step"><div class="ring">II</div><h3 class="serif" data-i18n="step2.h">Design</h3><p data-i18n="step2.p">We craft your bespoke site and share it for your approval.</p></div>
+    <div class="step"><div class="ring">III</div><h3 class="serif" data-i18n="step3.h">Launch</h3><p data-i18n="step3.p">We secure your domain, host it, and put it live.</p></div>
+    <div class="step"><div class="ring">IV</div><h3 class="serif" data-i18n="step4.h">Found</h3><p data-i18n="step4.p">We connect it to Google so customers find you.</p></div>
+  </div>
+</div></section>
+
+<section class="guarantee"><div class="wrap reveal">
+  <span class="badge" data-i18n="guarantee.badge">Our Promise</span>
+  <p data-i18n="guarantee.text">See your finished website before you pay a penny. No deposits, no lock-in, no monthly surprises.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow" data-i18n="faq.eyebrow">Good to Know</span>
+    <h2 class="serif" data-i18n="faq.h2">Questions, answered.</h2>
+  </div>
+  <div class="faq-list reveal">
+    <details class="faq-item"><summary data-i18n="faq.q1">What do I get for £499?</summary><div class="faq-a" data-i18n="faq.a1">Everything: a complete, custom-built website — design, copy, your domain, and hosting plus security for five years. We also add your new site to your Google Business Profile so customers find it. One payment, nothing monthly.</div></details>
+    <details class="faq-item"><summary data-i18n="faq.q2">Are there really no monthly fees?</summary><div class="faq-a" data-i18n="faq.a2">None. Your hosting, security and domain are covered for five full years inside the single price. After that, a simple renewal keeps you online — no lock-in, no surprises.</div></details>
+    <details class="faq-item"><summary data-i18n="faq.q3">How quickly will my website be live?</summary><div class="faq-a" data-i18n="faq.a3">Usually within a week. You'll see a finished preview and approve it before anything goes public — and before you pay.</div></details>
+    <details class="faq-item"><summary data-i18n="faq.q4">Do I own my website and domain?</summary><div class="faq-a" data-i18n="faq.a4">Yes. The domain is registered in your name and the site is built for you. We quietly handle the technical side so you never have to think about it.</div></details>
+  </div>
+</div></section>
+
+<section class="quote"><div class="wrap reveal">
+  <span class="mark">“</span>
+  <blockquote class="serif" data-i18n="quote.text">A great website earns trust before a word is spoken.</blockquote>
+  <div class="cite" data-i18n="quote.cite">— The Adam &amp; Co. Digital Philosophy</div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap reveal">
+  <span class="eyebrow" data-i18n="contact.eyebrow">Begin</span>
+  <h2 class="serif" data-i18n="contact.h2">Let's build something<br>you'll be proud of.</h2>
+  <p data-i18n="contact.p">Tell us about your business and we'll show you what's possible — no obligation.</p>
+  <div class="lines">
+    <a href="mailto:hello@adamandcodigital.com" class="line">hello@adamandcodigital.com</a>
+    <a href="tel:+447597326466" class="line" id="phoneUK" dir="ltr" data-i18n="contact.phoneUK">07597 326466</a>
+    <a href="tel:+972502226852" class="line" id="phoneIL" dir="ltr" style="display:none">IL · +972 50‑222‑6852</a>
+  </div>
+  <div class="or" data-i18n="contact.or">— or —</div>
+  <a href="mailto:hello@adamandcodigital.com" class="btn btn-gold" data-i18n="contact.cta">Start Your Project</a>
+</div></section>
+
+<footer><div class="wrap">
+  <a href="#" class="brand">Adam <b>&amp; Co.</b> Digital</a>
+  <div class="fnav">
+    <a href="#offer" data-i18n="nav.offer">The Offer</a>
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#about" data-i18n="nav.about">Story</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a href="#contact" data-i18n="nav.enquire">Enquire</a>
+  </div>
+  <p data-i18n="footer.tag">Bespoke websites for local UK businesses · Est. 2024</p>
+  <p style="margin-top:8px" data-i18n="footer.copy">© 2026 Adam &amp; Co. Digital. All rights reserved.</p>
+</div></footer>
+
+<script>
+const I18N = {
+  en: {
+    "nav.offer":"The Offer","nav.services":"Services","nav.about":"Story","nav.faq":"FAQ","nav.enquire":"Enquire",
+    "hero.eyebrow":"Bespoke Websites · United Kingdom",
+    "hero.h1":"Your business, <em>beautifully</em> online.",
+    "hero.p":"We design and build refined websites for local UK businesses — then handle the domain, hosting and your Google listing for five years. One service, one honest price, nothing monthly.",
+    "btn.begin":"Begin a Project","btn.viewOffer":"View the Offer",
+    "scroll.est":"Est. 2024 · United Kingdom","scroll.explore":"Scroll to explore ↓",
+    "marquee":["5 years hosting included","No monthly fees","Live within a week","Your domain, in your name","Linked to Google","One honest price"],
+    "stat1.l":"Days from first chat to live","stat2.l":"Years hosting & domain, included","stat3.l":"In monthly fees — ever","stat4.l":"Tailored to you, never templated",
+    "offer.eyebrow":"One Service, Done Properly",
+    "offer.h2":"No packages. No upsells.<br>Just an exceptional website.",
+    "offer.p1":"Most agencies bury you in tiers and add-ons. We don't. You receive a complete, bespoke website — designed, built, hosted and connected to your Google listing — for a single, honest price.",
+    "offer.p2":"And it stays live for <span class='gold'>five full years</span>, hosting and domain included. Nothing more to pay.",
+    "price.tag":"All Inclusive","price.label":"Complete Website","price.fx":"","price.sub":"One payment · 5 years live",
+    "incl.1":"Bespoke design, tailored to your brand","incl.2":"Domain name secured in your name","incl.3":"Hosting &amp; security — 5 years included","incl.4":"Listed on your Google Business Profile","incl.5":"Mobile-perfect &amp; lightning fast","incl.6":"Live within one week",
+    "services.eyebrow":"What We Create","services.h2":"Crafted for every kind of local business","services.sub":"Whatever your trade, your website should look like the best in your field. Here's how we help.",
+    "svc1.h":"Brochure Websites","svc1.p":"An elegant home for your business — who you are, what you offer, and why customers should choose you.",
+    "svc2.h":"Google Presence","svc2.p":"We connect your new site to your Google Business Profile so you appear, professionally, the moment you're searched.",
+    "svc3.h":"Enquiry Capture","svc3.p":"Clean contact forms and click-to-call that turn visitors into phone calls and bookings — not bounces.",
+    "about.eyebrow":"Who We Are","about.h2":"A studio, not a call centre.",
+    "about.p":"Adam &amp; Co. Digital is a small British web studio that builds polished websites for local businesses — without the agency overheads, the upsells or the jargon. One person looks after your project from the first conversation to the day it goes live, and answers the phone afterwards. We named the studio after my son, Adam: a reminder to treat every business we work with the way we'd want our own treated. Every site is built from scratch around your brand — never a template.",
+    "process.eyebrow":"The Experience","process.h2":"Effortless from start to live",
+    "step1.h":"Conversation","step1.p":"A short chat about your business and what you need.",
+    "step2.h":"Design","step2.p":"We craft your bespoke site and share it for your approval.",
+    "step3.h":"Launch","step3.p":"We secure your domain, host it, and put it live.",
+    "step4.h":"Found","step4.p":"We connect it to Google so customers find you.",
+    "guarantee.badge":"Our Promise","guarantee.text":"See your finished website before you pay a penny. No deposits, no lock-in, no monthly surprises.",
+    "faq.eyebrow":"Good to Know","faq.h2":"Questions, answered.",
+    "faq.q1":"What do I get for £499?","faq.a1":"Everything: a complete, custom-built website — design, copy, your domain, and hosting plus security for five years. We also add your new site to your Google Business Profile so customers find it. One payment, nothing monthly.",
+    "faq.q2":"Are there really no monthly fees?","faq.a2":"None. Your hosting, security and domain are covered for five full years inside the single price. After that, a simple renewal keeps you online — no lock-in, no surprises.",
+    "faq.q3":"How quickly will my website be live?","faq.a3":"Usually within a week. You'll see a finished preview and approve it before anything goes public — and before you pay.",
+    "faq.q4":"Do I own my website and domain?","faq.a4":"Yes. The domain is registered in your name and the site is built for you. We quietly handle the technical side so you never have to think about it.",
+    "quote.text":"A great website earns trust before a word is spoken.","quote.cite":"— The Adam &amp; Co. Digital Philosophy",
+    "contact.eyebrow":"Begin","contact.h2":"Let's build something<br>you'll be proud of.","contact.p":"Tell us about your business and we'll show you what's possible — no obligation.","contact.phoneUK":"07597 326466","contact.or":"— or —","contact.cta":"Start Your Project",
+    "footer.tag":"Bespoke websites for local UK businesses · Est. 2024","footer.copy":"© 2026 Adam &amp; Co. Digital. All rights reserved."
+  },
+  he: {
+    "nav.offer":"ההצעה","nav.services":"שירותים","nav.about":"הסיפור","nav.faq":"שאלות","nav.enquire":"דברו איתנו",
+    "hero.eyebrow":"אתרים בהתאמה אישית · בריטניה",
+    "hero.h1":"העסק שלך, <em>במיטבו</em>, ברשת.",
+    "hero.p":"אנחנו מעצבים ובונים אתרים מוקפדים לעסקים מקומיים בבריטניה — ומטפלים בדומיין, באחסון ובנוכחות שלכם ב‑Google למשך חמש שנים. שירות אחד, מחיר אחד והוגן, בלי תשלום חודשי.",
+    "btn.begin":"התחילו פרויקט","btn.viewOffer":"לצפייה בהצעה",
+    "scroll.est":"נוסד 2024 · בריטניה","scroll.explore":"גללו למטה ↓",
+    "marquee":["5 שנות אחסון כלולות","בלי תשלום חודשי","עולה לאוויר תוך שבוע","הדומיין על שמכם","מקושר ל‑Google","מחיר אחד והוגן"],
+    "stat1.l":"ימים מהשיחה הראשונה ועד האוויר","stat2.l":"שנות אחסון ודומיין — כלולות","stat3.l":"תשלום חודשי — אף פעם","stat4.l":"מותאם אליכם, אף פעם לא תבנית",
+    "offer.eyebrow":"שירות אחד, נעשה כמו שצריך",
+    "offer.h2":"בלי חבילות. בלי תוספות.<br>פשוט אתר יוצא דופן.",
+    "offer.p1":"רוב הסוכנויות מציפות אתכם במסלולים ובתוספות. אנחנו לא. אתם מקבלים אתר שלם בהתאמה אישית — מעוצב, בנוי, מאוחסן ומחובר לפרופיל ה‑Google שלכם — במחיר אחד, הוגן.",
+    "offer.p2":"והוא נשאר באוויר <span class='gold'>חמש שנים מלאות</span>, כולל אחסון ודומיין. בלי שום תשלום נוסף.",
+    "price.tag":"הכול כלול","price.label":"אתר שלם","price.fx":"≈ ₪2,290 · תשלום חד‑פעמי","price.sub":"תשלום אחד · 5 שנים באוויר",
+    "incl.1":"עיצוב אישי, תפור למידות המותג שלכם","incl.2":"דומיין רשום על שמכם","incl.3":"אחסון ואבטחה — 5 שנים כלולות","incl.4":"מקושר לפרופיל Google Business שלכם","incl.5":"מושלם בנייד · מהיר במיוחד","incl.6":"עולה לאוויר תוך שבוע",
+    "services.eyebrow":"מה אנחנו יוצרים","services.h2":"מתאים לכל עסק מקומי","services.sub":"לא משנה התחום — האתר שלכם צריך להיראות כמו של המוביל בשוק. הנה איך אנחנו דואגים לזה.",
+    "svc1.h":"אתרי תדמית","svc1.p":"בית אלגנטי לעסק שלכם — מי אתם, מה אתם מציעים, ולמה כדאי לבחור דווקא בכם.",
+    "svc2.h":"נוכחות ב‑Google","svc2.p":"אנחנו מחברים את האתר החדש לפרופיל Google Business שלכם, כדי שתופיעו במקצועיות בדיוק ברגע שמחפשים אתכם.",
+    "svc3.h":"קבלת פניות","svc3.p":"טפסים נקיים וכפתור חיוג שהופכים מבקרים לשיחות טלפון ולהזמנות — במקום לנטישה.",
+    "about.eyebrow":"מי אנחנו","about.h2":"סטודיו בריטי. נשמה ישראלית.",
+    "about.p":"Adam &amp; Co. Digital הוא סטודיו בריטי קטן לעיצוב ובניית אתרים, עם שורשים בקהילה המקומית בבריטניה וקשרים חזקים לישראל. אנחנו מכירים מקרוב גם את השוק הבריטי וגם את בעלי העסקים הישראלים שפועלים כאן — ומדברים את השפה של שניהם, פשוטו כמשמעו. אצלנו אין מוקדים, אין ז'רגון ואין חבילות מנופחות: אדם אחד מלווה את הפרויקט מהשיחה הראשונה ועד שהאתר עולה לאוויר, ועונה לטלפון גם אחרי. כל אתר נבנה מאפס סביב העסק שלכם — הזהות, הקהל והמטרה — לעולם לא תבנית מוכנה.",
+    "process.eyebrow":"החוויה","process.h2":"פשוט וחלק, מהרגע הראשון ועד העלייה לאוויר",
+    "step1.h":"שיחה","step1.p":"שיחה קצרה על העסק שלכם ועל מה שאתם צריכים.",
+    "step2.h":"עיצוב","step2.p":"אנחנו מעצבים את האתר ושולחים לכם לאישור.",
+    "step3.h":"השקה","step3.p":"אנחנו רושמים את הדומיין, מאחסנים ומעלים לאוויר.",
+    "step4.h":"נחשפים","step4.p":"אנחנו מחברים את האתר ל‑Google, כדי שהלקוחות ימצאו אתכם.",
+    "guarantee.badge":"ההבטחה שלנו","guarantee.text":"רואים את האתר המוגמר עוד לפני שמשלמים שקל. בלי מקדמות, בלי התחייבות, בלי הפתעות חודשיות.",
+    "faq.eyebrow":"כדאי לדעת","faq.h2":"שאלות נפוצות.",
+    "faq.q1":"מה אני מקבל ב‑£499?","faq.a1":"הכול: אתר שלם שנבנה במיוחד עבורכם — עיצוב, תוכן, הדומיין, ואחסון ואבטחה לחמש שנים. בנוסף נחבר את האתר לפרופיל Google Business שלכם כדי שלקוחות ימצאו אתכם. תשלום אחד, בלי שום דבר חודשי.",
+    "faq.q2":"באמת אין תשלומים חודשיים?","faq.a2":"באמת. האחסון, האבטחה והדומיין כלולים במחיר לחמש שנים מלאות. אחר כך חידוש פשוט שומר אתכם באוויר — בלי התחייבות ובלי הפתעות.",
+    "faq.q3":"כמה מהר האתר יעלה לאוויר?","faq.a3":"בדרך כלל תוך שבוע. תראו תצוגה מוגמרת ותאשרו אותה לפני שמשהו עולה לאוויר — ולפני התשלום.",
+    "faq.q4":"האתר והדומיין שייכים לי?","faq.a4":"כן. הדומיין רשום על שמכם והאתר נבנה עבורכם. אנחנו מטפלים בצד הטכני בשקט, כדי שלא תצטרכו לחשוב על זה.",
+    "quote.text":"אתר טוב בונה אמון עוד לפני שאמרתם מילה.","quote.cite":"— התפיסה של Adam &amp; Co. Digital",
+    "contact.eyebrow":"מתחילים","contact.h2":"בואו נבנה משהו<br>שתהיו גאים בו.","contact.p":"ספרו לנו על העסק שלכם ונראה לכם מה אפשרי — בלי שום התחייבות.","contact.phoneUK":"UK · +44 7597 326466","contact.or":"— או —","contact.cta":"התחילו את הפרויקט",
+    "footer.tag":"אתרים בהתאמה אישית לעסקים מקומיים בבריטניה · נוסד 2024 · קשרים חזקים לישראל","footer.copy":"© 2026 Adam &amp; Co. Digital. כל הזכויות שמורות."
+  },
+  el: {
+    "nav.offer":"Η Προσφορά","nav.services":"Υπηρεσίες","nav.about":"Ιστορία","nav.faq":"Ερωτήσεις","nav.enquire":"Επικοινωνία",
+    "hero.eyebrow":"Εξατομικευμένες Ιστοσελίδες · Ηνωμένο Βασίλειο",
+    "hero.h1":"Η επιχείρησή σας, <em>υπέροχα</em> online.",
+    "hero.p":"Σχεδιάζουμε και φτιάχνουμε προσεγμένες ιστοσελίδες για τοπικές επιχειρήσεις στο Ηνωμένο Βασίλειο — και αναλαμβάνουμε το domain, τη φιλοξενία και την παρουσία σας στο Google για πέντε χρόνια. Μία υπηρεσία, μία τίμια τιμή, τίποτα μηνιαίο.",
+    "btn.begin":"Ξεκινήστε ένα Έργο","btn.viewOffer":"Δείτε την Προσφορά",
+    "scroll.est":"Από το 2024 · Ηνωμένο Βασίλειο","scroll.explore":"Κυλήστε για περισσότερα ↓",
+    "marquee":["5 χρόνια φιλοξενία","Χωρίς μηνιαία πάγια","Online σε μία εβδομάδα","Domain στο όνομά σας","Σύνδεση με Google","Μία τίμια τιμή"],
+    "stat1.l":"Μέρες από την πρώτη κουβέντα στο live","stat2.l":"Χρόνια φιλοξενία & domain","stat3.l":"Σε μηνιαία πάγια — ποτέ","stat4.l":"Στα μέτρα σας, ποτέ template",
+    "offer.eyebrow":"Μία Υπηρεσία, Σωστά Φτιαγμένη",
+    "offer.h2":"Χωρίς πακέτα. Χωρίς extra.<br>Απλώς μια εξαιρετική ιστοσελίδα.",
+    "offer.p1":"Οι περισσότερες εταιρείες σάς πνίγουν σε βαθμίδες και πρόσθετα. Εμείς όχι. Λαμβάνετε μια ολοκληρωμένη, εξατομικευμένη ιστοσελίδα — σχεδιασμένη, κατασκευασμένη, φιλοξενούμενη και συνδεδεμένη με την καταχώρισή σας στο Google — σε μία τίμια τιμή.",
+    "offer.p2":"Και παραμένει online για <span class='gold'>πέντε ολόκληρα χρόνια</span>, με φιλοξενία και domain. Τίποτα παραπάνω να πληρώσετε.",
+    "price.tag":"Όλα Συμπεριλαμβάνονται","price.label":"Πλήρης Ιστοσελίδα","price.fx":"≈ €590 · εφάπαξ","price.sub":"Μία πληρωμή · 5 χρόνια online",
+    "incl.1":"Εξατομικευμένος σχεδιασμός, ραμμένος στο brand σας","incl.2":"Domain κατοχυρωμένο στο όνομά σας","incl.3":"Φιλοξενία &amp; ασφάλεια — 5 χρόνια","incl.4":"Καταχώριση στο προφίλ σας Google Business","incl.5":"Τέλειο σε κινητά · εξαιρετικά γρήγορο","incl.6":"Online μέσα σε μία εβδομάδα",
+    "services.eyebrow":"Τι Δημιουργούμε","services.h2":"Φτιαγμένο για κάθε τοπική επιχείρηση","services.sub":"Όποιο κι αν είναι το αντικείμενό σας, η ιστοσελίδα σας πρέπει να μοιάζει με του καλύτερου στον κλάδο. Δείτε πώς το πετυχαίνουμε.",
+    "svc1.h":"Ιστοσελίδες Παρουσίασης","svc1.p":"Ένα κομψό σπίτι για την επιχείρησή σας — ποιοι είστε, τι προσφέρετε και γιατί να σας επιλέξουν.",
+    "svc2.h":"Παρουσία στο Google","svc2.p":"Συνδέουμε τη νέα σας ιστοσελίδα με το προφίλ Google Business ώστε να εμφανίζεστε, επαγγελματικά, μόλις σας αναζητήσουν.",
+    "svc3.h":"Συλλογή Αιτημάτων","svc3.p":"Καθαρές φόρμες και κλήση με ένα κλικ που μετατρέπουν τους επισκέπτες σε τηλεφωνήματα και κρατήσεις.",
+    "about.eyebrow":"Ποιοι Είμαστε","about.h2":"Στούντιο, όχι τηλεφωνικό κέντρο.",
+    "about.p":"Η Adam &amp; Co. Digital είναι ένα μικρό βρετανικό στούντιο που φτιάχνει προσεγμένες ιστοσελίδες για τοπικές επιχειρήσεις — χωρίς τα έξοδα των μεγάλων εταιρειών, χωρίς πρόσθετες χρεώσεις και χωρίς ορολογίες. Ένας άνθρωπος αναλαμβάνει το έργο σας από την πρώτη κουβέντα μέχρι τη μέρα που θα βγει online, και σηκώνει το τηλέφωνο και μετά. Δώσαμε στο στούντιο το όνομα του γιου μου, του Adam: μια υπενθύμιση να φροντίζουμε κάθε επιχείρηση όπως θα θέλαμε τη δική μας. Κάθε ιστοσελίδα χτίζεται από την αρχή γύρω από το brand σας — ποτέ έτοιμο template.",
+    "process.eyebrow":"Η Εμπειρία","process.h2":"Αβίαστα από την αρχή ως το online",
+    "step1.h":"Συζήτηση","step1.p":"Μια σύντομη κουβέντα για την επιχείρηση και τις ανάγκες σας.",
+    "step2.h":"Σχεδιασμός","step2.p":"Σχεδιάζουμε την ιστοσελίδα σας και τη στέλνουμε για έγκριση.",
+    "step3.h":"Λανσάρισμα","step3.p":"Κατοχυρώνουμε το domain, τη φιλοξενούμε και τη βγάζουμε online.",
+    "step4.h":"Σας Βρίσκουν","step4.p":"Τη συνδέουμε με το Google για να σας βρίσκουν οι πελάτες.",
+    "guarantee.badge":"Η Υπόσχεσή μας","guarantee.text":"Δείτε την ολοκληρωμένη ιστοσελίδα σας πριν πληρώσετε ευρώ. Χωρίς προκαταβολές, χωρίς δεσμεύσεις, χωρίς μηνιαίες εκπλήξεις.",
+    "faq.eyebrow":"Καλό να Ξέρετε","faq.h2":"Συχνές ερωτήσεις.",
+    "faq.q1":"Τι παίρνω για £499;","faq.a1":"Τα πάντα: μια ολοκληρωμένη ιστοσελίδα φτιαγμένη ειδικά για εσάς — σχεδιασμό, κείμενα, το domain σας, και φιλοξενία με ασφάλεια για πέντε χρόνια. Συνδέουμε επίσης τη νέα σας ιστοσελίδα με το προφίλ σας Google Business. Μία πληρωμή, τίποτα μηνιαίο.",
+    "faq.q2":"Δεν υπάρχουν όντως μηνιαία πάγια;","faq.a2":"Κανένα. Η φιλοξενία, η ασφάλεια και το domain καλύπτονται για πέντε ολόκληρα χρόνια μέσα στην τιμή. Μετά, μια απλή ανανέωση σας κρατά online — χωρίς δεσμεύσεις, χωρίς εκπλήξεις.",
+    "faq.q3":"Πόσο γρήγορα θα είναι online;","faq.a3":"Συνήθως μέσα σε μία εβδομάδα. Θα δείτε μια ολοκληρωμένη προεπισκόπηση και θα την εγκρίνετε πριν δημοσιευτεί — και πριν πληρώσετε.",
+    "faq.q4":"Μου ανήκει η ιστοσελίδα και το domain;","faq.a4":"Ναι. Το domain καταχωρείται στο όνομά σας και η ιστοσελίδα φτιάχνεται για εσάς. Εμείς αναλαμβάνουμε διακριτικά το τεχνικό μέρος.",
+    "quote.text":"Μια καλή ιστοσελίδα κερδίζει εμπιστοσύνη πριν ειπωθεί λέξη.","quote.cite":"— Η Φιλοσοφία της Adam &amp; Co. Digital",
+    "contact.eyebrow":"Ξεκινήστε","contact.h2":"Ας φτιάξουμε κάτι<br>για να είστε περήφανοι.","contact.p":"Πείτε μας για την επιχείρησή σας και θα σας δείξουμε τι είναι δυνατό — χωρίς δέσμευση.","contact.phoneUK":"+44 7597 326466","contact.or":"— ή —","contact.cta":"Ξεκινήστε το Έργο σας",
+    "footer.tag":"Εξατομικευμένες ιστοσελίδες για τοπικές επιχειρήσεις στο Ην. Βασίλειο · Από το 2024","footer.copy":"© 2026 Adam &amp; Co. Digital. Με την επιφύλαξη παντός δικαιώματος."
+  }
+};
+const RTL = {he:true};
+const SUPPORTED = ["en","he","el"];
+
+function detect(){
+  try{ const s = localStorage.getItem("acd_lang"); if(s && SUPPORTED.includes(s)) return s; }catch(e){}
+  const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language||"en"];
+  for(const l of langs){ const c=(l||"").toLowerCase().slice(0,2); if(c==="he"||c==="iw") return "he"; if(c==="el") return "el"; if(c==="en") return "en"; }
+  return "en";
+}
+
+function setLang(lang){
+  if(!SUPPORTED.includes(lang)) lang="en";
+  const dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(dict[k]!==undefined) el.innerHTML = dict[k];
+  });
+  // marquee
+  const track = document.getElementById("marquee");
+  const words = dict["marquee"];
+  const unit = words.map(w=>`<span>${w}</span><span>·</span>`).join("");
+  track.innerHTML = unit + unit; // duplicate for seamless loop
+  // Israel phone — Hebrew only
+  const il = document.getElementById("phoneIL");
+  if(il) il.style.display = (lang==="he") ? "inline-block" : "none";
+  // direction + lang attrs
+  const rtl = !!RTL[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? "rtl" : "ltr";
+  document.body.className = "lang-"+lang;
+  // active button
+  document.querySelectorAll(".lang button").forEach(b=>{
+    b.classList.toggle("active", b.getAttribute("data-lang")===lang);
+  });
+  try{ localStorage.setItem("acd_lang", lang); }catch(e){}
+}
+
+document.querySelectorAll(".lang button").forEach(b=>{
+  b.addEventListener("click", ()=>setLang(b.getAttribute("data-lang")));
+});
+
+setLang(detect());
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+// Animated stat counters
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animateCount(el){
+  const target = parseFloat(el.getAttribute("data-count"))||0;
+  const prefix = el.getAttribute("data-prefix")||"";
+  const suffix = el.getAttribute("data-suffix")||"";
+  if(reduceMotion){ el.textContent = prefix+target+suffix; return; }
+  const dur = 1200, start = performance.now();
+  function tick(now){
+    const p = Math.min(1,(now-start)/dur);
+    const eased = 1-Math.pow(1-p,3);
+    el.textContent = prefix + Math.round(target*eased) + suffix;
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const statObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); statObserver.unobserve(e.target); } });
+},{threshold:.5});
+document.querySelectorAll(".stat .n [data-count]").forEach(el=>statObserver.observe(el));
+</script>
+
+</body>
+</html>
